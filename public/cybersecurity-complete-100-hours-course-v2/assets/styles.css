@@ -907,7 +907,7 @@ section.band {
 
 .band-dark {
   background: linear-gradient(180deg, rgba(4, 6, 16, 0.78) 0%, rgba(15, 10, 30, 0.86) 100%),
-    url("./images/dark-tech-bg.jpg") center / cover no-repeat;
+    url("/cybersecurity-complete-100-hours-course-v2/assets/images/dark-tech-bg.jpg") center / cover no-repeat;
   color: #ffffff;
 }
 
