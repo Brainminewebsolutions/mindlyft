@@ -175,59 +175,7 @@
     });
   }
 
-  // --- Privacy Policy Modal & Single-Open FAQ Accordion ---
-  const privacyDialog = document.getElementById("privacyDialog");
-  const closePrivacyBtn = document.getElementById("closePrivacyBtn");
-  function openPrivacyModal() {
-    if (!privacyDialog) return;
-    document.body.classList.add("modal-open");
-    if (typeof privacyDialog.showModal === "function") {
-      if (!privacyDialog.open) privacyDialog.showModal();
-    } else {
-      privacyDialog.setAttribute("open", "");
-    }
-  }
-  function closePrivacyModal() {
-    if (!privacyDialog) return;
-    document.body.classList.remove("modal-open");
-    if (typeof privacyDialog.close === "function") {
-      if (privacyDialog.open) privacyDialog.close();
-    } else {
-      privacyDialog.removeAttribute("open");
-    }
-  }
-  document.querySelectorAll("[data-open-privacy]").forEach((btn) => {
-    btn.addEventListener("click", function (e) {
-      e.preventDefault();
-      openPrivacyModal();
-    });
-  });
-  if (closePrivacyBtn) {
-    closePrivacyBtn.addEventListener("click", closePrivacyModal);
-  }
-  if (privacyDialog) {
-    privacyDialog.addEventListener("close", () => document.body.classList.remove("modal-open"));
-    privacyDialog.addEventListener("click", function (e) {
-      if (e.target === privacyDialog) {
-        closePrivacyModal();
-      }
-    });
-  }
-
-  const faqDetailsItems = Array.from(document.querySelectorAll(".faq-list .faq-item"));
-  faqDetailsItems.forEach((item) => {
-    item.addEventListener("toggle", () => {
-      if (item.open) {
-        faqDetailsItems.forEach((other) => {
-          if (other !== item && other.open) other.open = false;
-        });
-      }
-    });
-  });
-
   window.addEventListener("pageshow", () => {
-    closeEnquiryModal();
-    closePrivacyModal();
     document.querySelectorAll("form.lead-form").forEach((form) => {
       form.dataset.submitting = "false";
       const submitBtn = form.querySelector('button[type="submit"]');
